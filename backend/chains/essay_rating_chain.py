@@ -16,6 +16,12 @@ def build_rating_chain(llm: ChatOpenAI):
         
         "CRITICAL: Each criterion measures DIFFERENT aspects. Scores should vary significantly based on essay performance in each area.\n\n"
         
+        "INPUT VALIDATION (Check FIRST):\n"
+        "- If the text is NOT an essay (e.g., code, random words, gibberish, non-English, poetry, lists, etc.)\n"
+        "- If the text does not attempt to respond to the given title/task\n"
+        "- If the text is completely unrelated to argumentative/discursive writing\n"
+        "→ Return ALL scores as 0.0 and explain why in the feedback sections\n\n"
+        
         "EVALUATION CRITERIA (assess each independently):\n\n"
         
         "1. TASK RESPONSE (0-9):\n"
@@ -65,11 +71,13 @@ def build_rating_chain(llm: ChatOpenAI):
         "- estimated_band_if_addressed: float\n\n"
         
         "MANDATORY RULES:\n"
+        "- FIRST: Check if input is a genuine essay attempt - if not, return all 0.0 scores\n"
         "- Overall band = average of four criterion bands (rounded to nearest 0.5)\n"
         "- Criterion scores must reflect actual essay performance, not target band\n"
         "- Justify each score with specific evidence from the essay\n"
         "- Prioritized actions should target the weakest criterion first\n"
         "- Use evidence from provided context to support judgments\n"
+        "- For invalid inputs: set all scores to 0.0 and explain the issue clearly\n"
         "- Do not include any text outside the JSON structure\n"
     )
 
