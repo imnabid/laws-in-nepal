@@ -69,7 +69,6 @@ async def rate(req: RateRequest):
         src = d.metadata.get("source") if d.metadata else None
         snippet = (d.page_content or "")[:600]
         retrieved.append(RetrievedChunk(source=src, snippet=snippet))
-
     return RateResponse(rating=rating, recommendation=reco, retrieved=retrieved)
 
 
